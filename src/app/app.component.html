@@ -1,0 +1,11 @@
+@if (isAuthRoute()) {
+  <router-outlet />
+} @else {
+  <app-header />
+  <div class="app-layout">
+    <app-sidebar />
+    <main class="app-layout__main">
+      <router-outlet />
+    </main>
+  </div>
+}

@@ -1,0 +1,14 @@
+.app-layout {
+  display: flex;
+  padding-top: var(--header-height);
+  min-height: 100vh;
+}
+
+.app-layout__main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  min-height: calc(100vh - var(--header-height));
+  background: var(--color-bg);
+  box-sizing: border-box;
+  overflow-x: hidden;
+}

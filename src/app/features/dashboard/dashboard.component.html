@@ -1,0 +1,77 @@
+<div class="dashboard">
+  <div class="dashboard__header">
+    <div>
+      <h1 class="dashboard__title">Good morning, Denys 👋</h1>
+      <p class="dashboard__subtitle">Here's what's happening with your projects today.</p>
+    </div>
+    <a routerLink="/projects" class="btn btn--primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="12" y1="5" x2="12" y2="19"/>
+        <line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+      Create Project
+    </a>
+  </div>
+
+  <div class="dashboard__stats">
+    <div class="stat-card stat-card--total">
+      <div class="stat-card__icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+        </svg>
+      </div>
+      <div class="stat-card__body">
+        <span class="stat-card__label">Total Projects</span>
+        <span class="stat-card__value">24</span>
+      </div>
+      <span class="stat-card__trend stat-card__trend--up">+3 this month</span>
+    </div>
+
+    <div class="stat-card stat-card--active">
+      <div class="stat-card__icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div class="stat-card__body">
+        <span class="stat-card__label">Active Projects</span>
+        <span class="stat-card__value">12</span>
+      </div>
+      <span class="stat-card__trend stat-card__trend--up">+2 this week</span>
+    </div>
+
+    <div class="stat-card stat-card--completed">
+      <div class="stat-card__icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <div class="stat-card__body">
+        <span class="stat-card__label">Completed Projects</span>
+        <span class="stat-card__value">10</span>
+      </div>
+      <span class="stat-card__trend stat-card__trend--neutral">Same as last month</span>
+    </div>
+  </div>
+
+  <div class="dashboard__recent">
+    <div class="dashboard__section-header">
+      <h2 class="dashboard__section-title">Recent Projects</h2>
+      <a routerLink="/projects" class="dashboard__view-all">View all →</a>
+    </div>
+    <div class="project-list">
+      @for (project of recentProjects; track project.name) {
+        <div class="project-item">
+          <div class="project-item__info">
+            <span class="project-item__name">{{ project.name }}</span>
+            <span class="project-item__meta">Updated {{ project.updated }}</span>
+          </div>
+          <span class="project-item__badge" [class]="'project-item__badge--' + project.status">
+            {{ project.status === 'on-hold' ? 'On Hold' : project.status === 'active' ? 'Active' : 'Completed' }}
+          </span>
+        </div>
+      }
+    </div>
+  </div>
+</div>
